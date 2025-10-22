@@ -20,3 +20,11 @@ Run migrations and seeders:
 php artisan migrate
 php artisan db:seed --class=AdminSeeder
 ```
+
+Register middleware:
+
+1. Ensure `app/Http/Kernel.php` contains the `'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class` alias in `$routeMiddleware`.
+
+Protect admin routes:
+
+Add routes under the `admin` prefix and apply the `admin` middleware, e.g. `routes/web.php` contains an `admin` group.
